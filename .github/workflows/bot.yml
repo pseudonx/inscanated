@@ -2,7 +2,7 @@ name: token-alerts
 
 on:
   schedule:
-    - cron: "17,47 * * * *"   # every 30 minutes
+    - cron: "*/5 * * * *"       # every 5 minutes
   workflow_dispatch:           # the "Run workflow" button
 
 permissions:
@@ -14,9 +14,10 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - run: pip install playwright==1.55.0 && playwright install --with-deps chromium
       - run: python3 bot.py
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
